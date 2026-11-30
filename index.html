@@ -1,125 +1,89 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Babakura Maina Call Technology</title>
-
+<title>BM CALL - Babakura Maina Call Technology</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #080808;
-  color: white;
-  text-align: center;
-}
-
-header {
-  background: #111;
-  padding: 25px 10px;
-  border-bottom: 2px solid #d4af37;
-}
-
-.logo {
-  color: #d4af37;
-  font-size: 30px;
-  font-weight: bold;
-}
-
-main {
-  padding: 25px 15px;
-}
-
-h1, h2 {
-  color: #d4af37;
-}
-
-.card {
-  background: #171717;
-  border: 1px solid #d4af37;
-  border-radius: 15px;
-  padding: 22px;
-  margin: 20px auto;
-  max-width: 400px;
-}
-
-button {
-  background: #d4af37;
-  color: black;
-  border: none;
-  border-radius: 8px;
-  padding: 14px;
-  width: 100%;
-  font-size: 16px;
-  font-weight: bold;
-  margin-top: 10px;
-}
-
-button:disabled {
-  opacity: 0.7;
-}
-
-.price {
-  color: #d4af37;
-  font-weight: bold;
-}
-
-footer {
-  padding: 25px;
-  color: #aaa;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#080808;color:white;text-align:center}
+header{background:#111;padding:25px 10px;border-bottom:2px solid #d4af37}
+.logo{color:#d4af37;font-size:30px;font-weight:bold}
+main{padding:25px 15px}
+h1,h2{color:#d4af37}
+.card{background:#171717;border:1px solid #d4af37;border-radius:15px;padding:22px;margin:20px auto;max-width:400px}
+button{background:#d4af37;color:black;border:none;border-radius:8px;padding:14px;width:100%;font-size:16px;font-weight:bold;margin-top:10px}
+input{width:100%;padding:14px;border-radius:8px;border:1px solid #d4af37;background:#000;color:#fff;margin-top:10px;font-size:16px;text-align:center}
+.price{color:#d4af37;font-weight:bold}
+footer{padding:25px;color:#aaa}
+#status{color:#00ff88;font-weight:bold;margin-top:10px}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="logo">BM CALL</div>
-  <p>BABAKURA MAINA CALL TECHNOLOGY</p>
-  <small>VOICE • VIDEO • RECHARGE</small>
-</header>
-
+<header><div class="logo">BM CALL</div><p>BABAKURA MAINA CALL TECHNOLOGY</p><small>VOICE • VIDEO • RECHARGE</small></header>
 <main>
-
 <h1>Welcome to BM Call</h1>
 <p>Connect with people anywhere.</p>
 
 <div class="card">
-  <h2>Voice Call</h2>
-  <p>Make voice calls with BM Call.</p>
-  <p class="price">₦5 Per Minute</p>
-  <button disabled>Voice Call Coming Soon</button>
+<h2>🎙️ Voice Call - Yana Aiki Yanzu</h2>
+<p>Sunanka:</p>
+<input id="myName" placeholder="Saka sunanka - misali Ahmad">
+<button onclick="startMyId()">Sami ID dina</button>
+<p id="myIdText">ID dinka zai fito a nan</p>
+<p id="status">Ba a fara kira ba</p>
+<hr>
+<p>Kira Wani:</p>
+<input id="callToId" placeholder="Saka ID na wanda zaka kira">
+<button onclick="makeCall()">📞 FARA KIRA</button>
+<button onclick="endCall()" style="background:#ff4444;color:white">❌ KASHE KIRA</button>
 </div>
 
-<div class="card">
-  <h2>Video Call</h2>
-  <p>Enjoy video communication.</p>
-  <button disabled>Video Call Coming Soon</button>
-</div>
-
-<div class="card">
-  <h2>Recharge Account</h2>
-  <p>Recharge your account in NGN.</p>
-  <button disabled>Recharge Coming Soon</button>
-</div>
-
-<div class="card">
-  <h2>My Account</h2>
-  <p>User account and calling history.</p>
-  <button disabled>Login Coming Soon</button>
-</div>
-
+<div class="card"><h2>Video Call</h2><p>Yana zuwa nan ba da jimawa ba.</p><button disabled>Video Call Coming Soon</button></div>
+<div class="card"><h2>Recharge Account</h2><p>Recharge your account in NGN.</p><button disabled>Recharge Coming Soon</button></div>
+<div class="card"><h2>My Account</h2><p>User account and calling history.</p><button disabled>Login Coming Soon</button></div>
 </main>
+<footer>© 2026 Babakura Maina Call Technology<p>Strong Technology. Better Communication.</p></footer>
 
-<footer>
-  © 2026 Babakura Maina Call Technology
-  <p>Strong Technology. Better Communication.</p>
-</footer>
-
+<script>
+let peer, myCall, localStream;
+function startMyId(){
+  let name = document.getElementById('myName').value.trim() || 'BM'+Math.floor(Math.random()*10000);
+  let cleanId = 'bm-'+name.toLowerCase().replace(/[^a-z0-9]/g,'')+'-'+Math.floor(Math.random()*1000);
+  peer = new Peer(cleanId);
+  peer.on('open', id=>{
+    document.getElementById('myIdText').innerText = 'ID dinka: '+id+' | Ka tura wa abokinka';
+    document.getElementById('status').innerText = 'Kana shirye! Ka ba abokinka ID dinka';
+  });
+  peer.on('call', call=>{
+    navigator.mediaDevices.getUserMedia({audio:true}).then(s=>{
+      localStream=s; call.answer(s);
+      call.on('stream', rs=>{ playAudio(rs); document.getElementById('status').innerText='Kira ya shiga! Kuna magana...'; });
+      myCall=call;
+    });
+  });
+}
+function makeCall(){
+  let toId = document.getElementById('callToId').value.trim();
+  if(!peer){ alert('Da farko ka danna Sami ID dina'); return; }
+  if(!toId){ alert('Saka ID na wanda zaka kira'); return; }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(s=>{
+    localStream=s;
+    let call = peer.call(toId, s);
+    call.on('stream', rs=>{ playAudio(rs); document.getElementById('status').innerText='Ana magana...'; });
+    myCall=call;
+    document.getElementById('status').innerText='Ana kira... jira ya dauka';
+  }).catch(()=>alert('Ka bada izinin Microphone'));
+}
+function playAudio(stream){
+  let a=document.createElement('audio'); a.srcObject=stream; a.autoplay=true; a.play();
+}
+function endCall(){
+  if(myCall) myCall.close();
+  if(localStream) localStream.getTracks().forEach(t=>t.stop());
+  document.getElementById('status').innerText='An kashe kira';
+}
+</script>
 </body>
 </html>
