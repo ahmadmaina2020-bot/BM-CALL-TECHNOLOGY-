@@ -1,54 +1,53 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BABAKURA MAINA CALL TECHNOLOGY</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<style>*{box-sizing:border-box}body{margin:0;background:#080808;color:#fff;font-family:Arial;text-align:center}header{background:#111;padding:20px;border-bottom:2px solid #d4af37}.logo{color:#d4af37;font-size:28px;font-weight:900}h2,h3{color:#d4af37}.card{background:#171717;border:1px solid #d4af37;border-radius:15px;padding:18px;margin:15px auto;max-width:420px}button{background:#d4af37;color:#000;border:none;border-radius:8px;padding:13px;width:100%;font-weight:bold;margin-top:9px;font-size:15px}button.red{background:#ff4444;color:#fff}button.green{background:#00c853;color:#fff}input,select{width:100%;padding:13px;border-radius:8px;border:1px solid #d4af37;background:#000;color:#fff;margin-top:8px;text-align:center}video{width:100%;border-radius:12px;background:#000;margin-top:10px}.bal{font-size:22px;color:#00ff88;font-weight:bold}.hide{display:none}.small{color:#aaa;font-size:13px}.pkg{border:1px solid #444;border-radius:10px;padding:10px;margin:8px 0;text-align:left}.pkg b{color:#d4af37}.wallet{background:#000;border:2px dashed #d4af37;border-radius:12px;padding:15px;margin:12px 0}.wallet b{font-size:26px;color:#d4af37;letter-spacing:2px}</style></head>
+<style>*{box-sizing:border-box}body{margin:0;background:#080808;color:#fff;font-family:Arial;text-align:center}header{background:#111;padding:20px;border-bottom:2px solid #d4af37}.logo{color:#d4af37;font-size:28px;font-weight:900}h2,h3{color:#d4af37}.card{background:#171717;border:1px solid #d4af37;border-radius:15px;padding:18px;margin:15px auto;max-width:420px}button{background:#d4af37;color:#000;border:none;border-radius:8px;padding:13px;width:100%;font-weight:bold;margin-top:9px;font-size:15px}button.red{background:#ff4444;color:#fff}button.green{background:#00c853;color:#fff}input,select{width:100%;padding:13px;border-radius:8px;border:1px solid #d4af37;background:#000;color:#fff;margin-top:8px;text-align:center;font-size:18px}video{width:100%;border-radius:12px;background:#000;margin-top:10px}.bal{font-size:22px;color:#00ff88;font-weight:bold}.hide{display:none}.small{color:#aaa;font-size:13px}.pkg{border:1px solid #444;border-radius:10px;padding:10px;margin:8px 0;text-align:left}.wallet{background:#000;border:2px dashed #d4af37;border-radius:12px;padding:15px;margin:12px 0}.wallet b{font-size:26px;color:#d4af37;letter-spacing:2px}.dial{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:15px 0}.dial button{background:#222;color:#fff;border:1px solid #444;border-radius:50%;height:60px;font-size:22px}.dial button:active{background:#d4af37;color:#000}.net{font-size:12px;color:#00ff88}</style></head>
 <body>
-<header><div class="logo">BM CALL</div><div>BABAKURA MAINA CALL TECHNOLOGY</div><small>OWNER: Babakura Maina | ID: 00000000001</small></header>
+<header><div class="logo">BM CALL</div><div>BABAKURA MAINA CALL TECHNOLOGY</div><small>OWNER: Babakura Maina | ID: 00000000001 | KAMAR RATEL</small></header>
 
-<div id="authBox" class="card">
-<h2>Register / Login</h2>
-<input id="regName" placeholder="Cikakken Sunanka">
-<input id="regPhone" placeholder="Phone - misali 08060079200">
-<input id="regPass" type="password" placeholder="Password">
-<button onclick="register()">REGISTER</button>
-<button onclick="login()" class="green">LOGIN</button>
-</div>
+<div id="authBox" class="card"><h2>Register / Login</h2><input id="regName" placeholder="Cikakken Sunanka"><input id="regPhone" placeholder="Phone - misali 08060079200"><input id="regPass" type="password" placeholder="Password"><button onclick="register()">REGISTER</button><button onclick="login()" class="green">LOGIN</button></div>
 
 <div id="homeBox" class="card hide">
 <h2 id="welcome"></h2>
-<!-- SABON: LAMBARS TA SAKA KUDI -->
-<div class="wallet">
-<div style="color:#aaa">LAMBARKA TA SAKA KUDI / RECHARGE NUMBER</div>
-<b id="myCallId">-</b><br>
-<button onclick="copyNum()" class="green" style="width:auto;padding:8px 20px">📋 COPY LAMBATA</button>
-<p class="small" style="color:#fff">Idan zaka tura kudi, saka wannan lambar a <b>Narration / Remark</b> na Banki.<br>Shi ne zai nuna cewa kai ka tura.</p>
-</div>
-<p>Peer ID don kira: <b id="myPeerId"></b></p>
+<div class="wallet"><div style="color:#aaa">LAMBARKA TA SAKA KUDI</div><b id="myCallId">-</b><br><button onclick="copyNum()" class="green" style="width:auto;padding:8px 20px">📋 COPY LAMBATA</button><p class="small" style="color:#fff">Saka wannan lambar a Narration idan ka tura kudi</p></div>
+<p>Peer ID: <b id="myPeerId"></b></p>
 <div class="bal">Balance: <span id="myBal">0</span> Mins</div>
-<p class="small">Voice/Video = ₦5 / min</p>
+<p class="small">Kira Kowace Network = ₦5 / min | MTN • Airtel • Glo • 9mobile</p>
+<button onclick="show('dialBox')" class="green" style="font-size:18px;padding:16px">📞 KIRA KOWACE LAMBA - DIAL PAD</button>
+<button onclick="show('callBox')">👥 KIRA MASU APP DIN</button>
 <button onclick="show('rechargeBox')">💰 RECHARGE - SAKA KUDI</button>
-<button onclick="show('callBox')">📞 KIRA WANI</button>
 <button onclick="show('adminBox')">👑 ADMIN DASHBOARD</button>
 <button onclick="logout()" class="red">LOGOUT</button>
-<p id="homeMsg"></p>
 </div>
 
-<div id="callBox" class="card hide">
-<h2>Kira</h2>
-<p><b>Official Admin:</b><br>Babakura Maina<br>ID: 00000000001<br><button onclick="callAdmin()">📞 KIRA BABAKURA MAINA</button></p>
-<hr>
-<input id="searchId" placeholder="Saka Call ID na wanda zaka kira">
-<button onclick="searchUser()">NEMO MUTUM</button>
-<p id="searchRes"></p>
-<input id="peerTo" placeholder="Peer ID na wanda zaka kira">
-<button onclick="makeVoice()">🎙️ VOICE CALL</button>
-<button onclick="makeVideo()">📹 VIDEO CALL</button>
+<!-- DIAL PAD KAMAR RATEL -->
+<div id="dialBox" class="card hide">
+<h2>Kira Kowace Lamba</h2>
+<p class="net">MTN • AIRTEL • GLO • 9MOBILE - ₦5 / min</p>
+<input id="dialNum" placeholder="0803xxxxxxx" style="font-size:26px;letter-spacing:2px">
+<p id="netDetect" style="color:#d4af37;font-weight:bold"></p>
+<div class="dial">
+<button onclick="addD('1')">1</button><button onclick="addD('2')">2</button><button onclick="addD('3')">3</button>
+<button onclick="addD('4')">4</button><button onclick="addD('5')">5</button><button onclick="addD('6')">6</button>
+<button onclick="addD('7')">7</button><button onclick="addD('8')">8</button><button onclick="addD('9')">9</button>
+<button onclick="addD('*')">*</button><button onclick="addD('0')">0</button><button onclick="addD('#')">#</button>
+</div>
+<button onclick="delD()" style="background:#333;color:#fff">⌫ GOGE</button>
+<button onclick="callAnyNumber()" class="green" style="font-size:18px;padding:16px">📞 KIRA YANZU</button>
 <button onclick="endCall()" class="red">❌ KASHE KIRA</button>
 <p id="callStatus" style="color:#00ff88;font-weight:bold"></p>
 <p>Timer: <b id="timer">00:00</b> | An cire: <b id="used">0</b> min</p>
 <video id="localV" autoplay muted playsinline></video>
 <video id="remoteV" autoplay playsinline></video>
 <audio id="remoteA" autoplay></audio>
+<button onclick="hideAll();show('homeBox')">⬅ BACK</button>
+</div>
+
+<div id="callBox" class="card hide">
+<h2>Kira Masu App</h2>
+<p><b>Official Admin:</b> Babakura Maina - 00000000001<br><button onclick="callAdmin()">📞 KIRA BABAKURA MAINA</button></p>
+<hr><input id="searchId" placeholder="Saka Call ID"><button onclick="searchUser()">NEMO MUTUM</button><p id="searchRes"></p>
+<input id="peerTo" placeholder="Peer ID"><button onclick="makeVoice()">🎙️ VOICE CALL</button><button onclick="makeVideo()">📹 VIDEO CALL</button>
 <button onclick="hideAll();show('homeBox')">⬅ BACK</button>
 </div>
 
@@ -59,58 +58,46 @@
 <div class="pkg"><b>₦200 = 40 Minutes</b><button onclick="selectPkg(200,40)">ZABI ₦200</button></div>
 <div class="pkg"><b>₦500 = 100 Minutes</b><button onclick="selectPkg(500,100)">ZABI ₦500</button></div>
 <div class="pkg"><b>₦1,000 = 200 Minutes</b><button onclick="selectPkg(1000,200)">ZABI ₦1,000</button></div>
-<h3>Bank Accounts - Ka tura nan:</h3>
-<p class="small">OPay: Babakura Maina - 8060079200<br>OPay: Babakura Maina - 8080828998<br>First Bank: Babakura Maina - 3209019158</p>
+<h3>Bank Accounts:</h3><p class="small">OPay: Babakura Maina - 8060079200<br>OPay: Babakura Maina - 8080828998<br>First Bank: Babakura Maina - 3209019158</p>
 <select id="bank"><option>OPay - 8060079200 - Babakura Maina</option><option>OPay - 8080828998 - Babakura Maina</option><option>First Bank - 3209019158 - Babakura Maina</option></select>
-<input id="senderName" placeholder="Sunanka da ka tura kudi da shi">
-<input id="payRef" placeholder="Payment Reference / Narration - saka lambarka">
-<button onclick="submitPay()" class="green">SUBMIT PAYMENT - JIRA ADMIN YA APPROVE</button>
-<p id="payMsg"></p>
-<button onclick="hideAll();show('homeBox')">⬅ BACK</button>
+<input id="senderName" placeholder="Sunanka da ka tura kudi da shi"><input id="payRef" placeholder="Payment Reference - saka lambarka"><button onclick="submitPay()" class="green">SUBMIT PAYMENT</button><p id="payMsg"></p><button onclick="hideAll();show('homeBox')">⬅ BACK</button>
 </div>
 
-<div id="adminBox" class="card hide">
-<h2>Admin Dashboard</h2>
-<p class="small">Kadai Super Admin ne. Password: <b>admin123</b></p>
-<input id="adminPass" type="password" placeholder="Admin Password">
-<button onclick="openAdmin()">BUDE DASHBOARD</button>
-<div id="adminContent" class="hide">
-<p>Total Users: <b id="totalUsers"></b> | Requests: <b id="totalReq"></b></p>
-<div id="reqList"></div>
-</div>
-<button onclick="hideAll();show('homeBox')">⬅ BACK</button>
-</div>
+<div id="adminBox" class="card hide"><h2>Admin Dashboard</h2><p class="small">Password: <b>admin123</b></p><input id="adminPass" type="password" placeholder="Admin Password"><button onclick="openAdmin()">BUDE DASHBOARD</button><div id="adminContent" class="hide"><p>Total Users: <b id="totalUsers"></b> | Requests: <b id="totalReq"></b></p><div id="reqList"></div></div><button onclick="hideAll();show('homeBox')">⬅ BACK</button></div>
 
 <div class="card"><h3>Contact Admin</h3><p>WhatsApp: 08060079200</p><a href="https://wa.me/2348060079200?text=Salam%20Babakura%20Maina%2C%20ina%20son%20recharge%20a%20BM%20Call" target="_blank"><button class="green">💬 CHAT A WHATSAPP</button></a></div>
-<footer style="padding:20px;color:#aaa">© 2026 Babakura Maina Call Technology</footer>
+<footer style="padding:20px;color:#aaa">© 2026 Babakura Maina Call Technology - Kamar Ratel</footer>
 
 <script>
 let users=JSON.parse(localStorage.getItem('bm_users')||'[]');
 let reqs=JSON.parse(localStorage.getItem('bm_reqs')||'[]');
 let cur=JSON.parse(localStorage.getItem('bm_cur')||'null');
-let selPkg={amt:100,mins:20};
-let peer,myCall,localStream,timerInt,sec=0;
+let selPkg={amt:100,mins:20};let peer,myCall,localStream,timerInt,sec=0;
 if(!users.find(u=>u.callId=='00000000001')){users.push({name:'Babakura Maina',phone:'08060079200',pass:'admin123',callId:'00000000001',bal:99999});localStorage.setItem('bm_users',JSON.stringify(users));}
 function save(){localStorage.setItem('bm_users',JSON.stringify(users));localStorage.setItem('bm_reqs',JSON.stringify(reqs));localStorage.setItem('bm_cur',JSON.stringify(cur));}
 function genId(){return String(Math.floor(10000000+Math.random()*89999999));}
-function copyNum(){navigator.clipboard.writeText(cur.callId);alert('An Copy lambar ka: '+cur.callId+' - Saka ta a Narration idan ka tura kudi');}
+function copyNum(){navigator.clipboard.writeText(cur.callId);alert('An Copy: '+cur.callId);}
 function register(){let n=regName.value.trim(),p=regPhone.value.trim(),pw=regPass.value;if(!n||!p||!pw)return alert('Cika duka');let id=genId();let u={name:n,phone:p,pass:pw,callId:id,bal:0};users.push(u);cur=u;save();afterLogin();}
 function login(){let u=users.find(x=>x.phone==regPhone.value.trim()&&x.pass==regPass.value);if(!u)return alert('Phone ko Password ba daidai ba');cur=u;save();afterLogin();}
 function afterLogin(){authBox.classList.add('hide');homeBox.classList.remove('hide');welcome.innerText='Sannu, '+cur.name;myCallId.innerText=cur.callId;myRechargeNum.innerText=cur.callId;payRef.value=cur.callId;myBal.innerText=cur.bal;startPeer();}
 function logout(){cur=null;save();location.reload();}
 function show(id){hideAll();document.getElementById(id).classList.remove('hide');}
-function hideAll(){['homeBox','callBox','rechargeBox','adminBox'].forEach(i=>document.getElementById(i).classList.add('hide'));}
+function hideAll(){['homeBox','callBox','rechargeBox','adminBox','dialBox'].forEach(i=>document.getElementById(i).classList.add('hide'));}
+function addD(d){dialNum.value+=d;detectNet();}
+function delD(){dialNum.value=dialNum.value.slice(0,-1);detectNet();}
+function detectNet(){let n=dialNum.value;let net='';if(n.startsWith('0803')||n.startsWith('0806')||n.startsWith('0813')||n.startsWith('0816')||n.startsWith('0903')||n.startsWith('0906'))net='MTN - ₦5/min';else if(n.startsWith('0805')||n.startsWith('0807')||n.startsWith('0811')||n.startsWith('0902')||n.startsWith('0904'))net='GLO - ₦5/min';else if(n.startsWith('0802')||n.startsWith('0808')||n.startsWith('0812')||n.startsWith('0907')||n.startsWith('0901'))net='AIRTEL - ₦5/min';else if(n.startsWith('0809')||n.startsWith('0817')||n.startsWith('0818')||n.startsWith('0909'))net='9MOBILE - ₦5/min';else if(n.length>=4)net='Network na Najeriya - ₦5/min';netDetect.innerText=net;}
+function callAnyNumber(){let num=dialNum.value.trim();if(num.length<11)return alert('Saka cikakkiyar lamba - misali 08060079200');if(cur.bal<=0)return alert('Balance dinka 0. Yi Recharge da farko');let u=users.find(x=>x.phone==num||x.phone=='0'+num.slice(3)||x.phone=='+234'+num.slice(1));if(u){peerTo.value='bm-'+u.callId;hideAll();show('dialBox');doCall(false);alert('An samu '+u.name+' a App - Ana kira...');}else{let ok=confirm('Wannan lambar '+num+' ba ta da App din tukuna.\n\nA Ratel, anan ne Gateway zai kira ta ta gaskiya.\n\nKana so ka tura mata Invite ta WhatsApp don ta sauke App din?');if(ok){window.open('https://wa.me/234'+num.slice(1)+'?text=Salam, ka sauke BM Call Technology don mu yi kira da rahusa - ₦5/min. Lambar Admin: 08060079200','_blank');}}}
 function startPeer(){let pid='bm-'+cur.callId;peer=new Peer(pid);peer.on('open',id=>{myPeerId.innerText=id;});peer.on('call',call=>{if(!confirm('Kira ya shigo daga '+call.peer+' - Ka amsa?'))return;let cons=call.metadata&&call.metadata.video?{audio:true,video:true}:{audio:true};navigator.mediaDevices.getUserMedia(cons).then(s=>{localStream=s;localV.srcObject=s;call.answer(s);call.on('stream',rs=>{remoteV.srcObject=rs;remoteA.srcObject=rs;});myCall=call;startTimer();callStatus.innerText='Kuna magana...';});});}
 function callAdmin(){searchId.value='00000000001';searchUser();}
-function searchUser(){let u=users.find(x=>x.callId==searchId.value.trim());if(!u)return searchRes.innerText='Ba a samu ba';searchRes.innerText='An samu: '+u.name+' - Balance: '+u.bal+' mins';peerTo.value='bm-'+u.callId;}
+function searchUser(){let u=users.find(x=>x.callId==searchId.value.trim());if(!u)return searchRes.innerText='Ba a samu ba';searchRes.innerText='An samu: '+u.name;peerTo.value='bm-'+u.callId;}
 function makeVoice(){doCall(false);} function makeVideo(){doCall(true);}
-function doCall(video){if(cur.bal<=0)return alert('Balance dinka 0. Yi Recharge da farko');let to=peerTo.value.trim();if(!to)return alert('Saka Peer ID');let cons=video?{audio:true,video:true}:{audio:true};navigator.mediaDevices.getUserMedia(cons).then(s=>{localStream=s;localV.srcObject=s;let call=peer.call(to,s,{metadata:{video}});call.on('stream',rs=>{remoteV.srcObject=rs;remoteA.srcObject=rs;});myCall=call;startTimer();callStatus.innerText=video?'Video Call yana gudana...':'Voice Call yana gudana...';}).catch(()=>alert('Ka bada izinin Microphone/Camera'));}
+function doCall(video){if(cur.bal<=0)return alert('Balance 0. Yi Recharge');let to=peerTo.value.trim();if(!to)return alert('Saka Peer ID');let cons=video?{audio:true,video:true}:{audio:true};navigator.mediaDevices.getUserMedia(cons).then(s=>{localStream=s;localV.srcObject=s;let call=peer.call(to,s,{metadata:{video}});call.on('stream',rs=>{remoteV.srcObject=rs;remoteA.srcObject=rs;});myCall=call;startTimer();callStatus.innerText=video?'Video Call...':'Voice Call...';}).catch(()=>alert('Ka bada izinin Microphone/Camera'));}
 function startTimer(){clearInterval(timerInt);sec=0;timerInt=setInterval(()=>{sec++;let m=Math.floor(sec/60),s=sec%60;timer.innerText=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');let usedMin=Math.ceil(sec/60);used.innerText=usedMin;if(usedMin>=cur.bal){alert('Balance ya kare!');endCall();}},1000);}
 function endCall(){clearInterval(timerInt);if(myCall)myCall.close();if(localStream)localStream.getTracks().forEach(t=>t.stop());let usedMin=Math.ceil(sec/60);if(usedMin>0){cur.bal=Math.max(0,cur.bal-usedMin);let idx=users.findIndex(u=>u.callId==cur.callId);if(idx>=0)users[idx].bal=cur.bal;save();myBal.innerText=cur.bal;}callStatus.innerText='An kashe kira';sec=0;}
-function selectPkg(a,m){selPkg={amt:a,mins:m};alert('Ka zaba: ₦'+a+' = '+m+' mins. Yanzu ka tura kudi, sannan ka Submit.');}
-function submitPay(){if(!cur)return alert('Yi Login da farko');let r={id:Date.now(),name:cur.name,callId:cur.callId,amt:selPkg.amt,mins:selPkg.mins,bank:bank.value,sender:senderName.value||cur.name,ref:payRef.value||cur.callId,status:'PENDING'};reqs.push(r);save();payMsg.innerText='An tura! Jira Admin ya Approve. Ref: '+r.id;alert('An tura Payment. Admin zai Approve.');}
-function openAdmin(){if(adminPass.value!=='admin123')return alert('Password ba daidai ba');adminContent.classList.remove('hide');totalUsers.innerText=users.length;totalReq.innerText=reqs.filter(r=>r.status=='PENDING').length;let h='';reqs.forEach((r,i)=>{h+='<div style="border:1px solid #444;padding:10px;margin:8px 0;text-align:left"> '+r.name+' ('+r.callId+')<br>₦'+r.amt+' = '+r.mins+' mins<br>'+r.bank+'<br>Ref: '+r.ref+'<br>Status: '+r.status+'<br>'+(r.status=='PENDING'?'<button onclick="approve('+i+')" class="green">APPROVE</button><button onclick="reject('+i+')" class="red">REJECT</button>':'')+'</div>';});reqList.innerHTML=h||'Babu request';}
-function approve(i){let r=reqs[i];let u=users.find(x=>x.callId==r.callId);if(u)u.bal+=r.mins;r.status='APPROVED';save();alert('An Approve! '+u.name+' ya samu '+r.mins+' mins');openAdmin();if(cur&&cur.callId==u.callId){cur=u;myBal.innerText=cur.bal;save();}}
+function selectPkg(a,m){selPkg={amt:a,mins:m};alert('Ka zaba: ₦'+a+' = '+m+' mins');}
+function submitPay(){let r={id:Date.now(),name:cur.name,callId:cur.callId,amt:selPkg.amt,mins:selPkg.mins,bank:bank.value,sender:senderName.value||cur.name,ref:payRef.value||cur.callId,status:'PENDING'};reqs.push(r);save();payMsg.innerText='An tura! Jira Admin ya Approve';alert('An tura Payment');}
+function openAdmin(){if(adminPass.value!=='admin123')return alert('Password ba daidai ba');adminContent.classList.remove('hide');totalUsers.innerText=users.length;totalReq.innerText=reqs.filter(r=>r.status=='PENDING').length;let h='';reqs.forEach((r,i)=>{h+='<div style="border:1px solid #444;padding:10px;margin:8px 0;text-align:left">'+r.name+' ('+r.callId+')<br>₦'+r.amt+' = '+r.mins+' mins<br>'+r.bank+'<br>Ref: '+r.ref+'<br>Status: '+r.status+'<br>'+(r.status=='PENDING'?'<button onclick="approve('+i+')" class="green">APPROVE</button><button onclick="reject('+i+')" class="red">REJECT</button>':'')+'</div>';});reqList.innerHTML=h||'Babu request';}
+function approve(i){let r=reqs[i];let u=users.find(x=>x.callId==r.callId);if(u)u.bal+=r.mins;r.status='APPROVED';save();alert('An Approve!');openAdmin();if(cur&&cur.callId==u.callId){cur=u;myBal.innerText=cur.bal;save();}}
 function reject(i){reqs[i].status='REJECTED';save();openAdmin();}
 if(cur){afterLogin();}
 </script></body></html>
